@@ -1,7 +1,38 @@
 <!doctype html>
-<html>
-<head><title><%= title %></title></head>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; height: 100dvh; display: flex;
+      flex-direction: column; font-family: system-ui, sans-serif; color: #292521; }
+    nav { display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+      background: #fff; border-bottom: 1px solid #e8e2dc; flex-shrink: 0; }
+    .logo { display: grid; place-items: center; width: 40px; height: 40px;
+      border-radius: 12px; background: #f5e5dc; font-size: 24px; }
+    h1 { margin: 0; font-size: 22px; color: #934a35; }
+    #map { flex: 1; min-height: 0; width: 100%; background: #eeeae4; }
+    .leaflet-touch .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; }
+    @media (max-width: 600px) { nav { padding: 8px 14px; } }
+  </style>
+</head>
 <body>
-  <h1><%= message %></h1>
+  <nav aria-label="StadtApp">
+    <span class="logo" aria-hidden="true">🏛️</span>
+    <h1>Rom</h1>
+  </nav>
+  <main id="map" aria-label="Interaktive Stadtkarte von Rom"></main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const map = L.map('map').setView([41.9028, 12.4964], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+  </script>
 </body>
 </html>
